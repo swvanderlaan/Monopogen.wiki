@@ -1,0 +1,53 @@
+Welcome to the `Monopogen` wiki!
+
+This is a fork of the original [`Monopogen`](https://github.com/KChen-lab/Monopogen) which works with newer version of python (3.9+), and `samtools`, `vcftools`, and `bcftools`, as well as in the context of `Rocky8` (Linux) and macOS Sequoia with [`brew`](https://brew.sh). 
+
+## Installation
+
+### Step 1: install R
+
+**On Rocky8**
+
+
+```
+cd /path_to_software
+mkdir -v R-4.4.1 # (currently the latest version)
+mkdir -v tmp
+cd /tmp
+wget http://cran-mirror.cs.uu.nl/src/base/R-3/R-4.4.1.tar.gz
+tar -zxvf R-4.4.1.tar.gz
+cd R-4.4.1
+./configure --prefix=/path_to_software/R-4.4.1 --enable-java=no
+make
+make install
+```
+
+**On macOS Sequoia with `brew`**
+
+Make sure to get the binary version of `r` instead of building it from sources - these prevents a lot of [issues](https://stackoverflow.com/questions/51289395/installing-packages-in-r-by-using-binary-instead-of-source-files-how-to-change) down the road.
+```
+brew install --cask r
+```
+
+**Installation R packages**
+
+Next, install some R packages:
+
+```
+install.packages("e1071")
+install.packages("ggplot2")
+install.packages("data.table")
+```
+
+**Step 2: create monopogen environment**
+
+We have `mambaforge3` installed on our cluster (and macOS Sequoia), so:
+
+```
+mamba create --name monopogen python=3.9
+mamba activate monopogen 
+mamba install openjdk pandas pysam numpy scipy pillow
+mamba install bioconda::samtools
+mamba install bioconda::bcftools
+mamba install bioconda::htslib
+```
