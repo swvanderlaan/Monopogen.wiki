@@ -39,7 +39,7 @@ install.packages("ggplot2")
 install.packages("data.table")
 ```
 
-**Step 2: create monopogen environment**
+### Step 2: create monopogen environment
 
 We have `mambaforge3` installed on our cluster (and macOS Sequoia), so:
 
