@@ -11,7 +11,7 @@ When you use macOS you can use `brew` to install missing packages.
 Here, we make sure to have `gzip` through `brew`.
 
 ```
-brew gzip
+brew install gzip
 ```
 
 
