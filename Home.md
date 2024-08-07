@@ -4,6 +4,23 @@ This is a fork of the original [`Monopogen`](https://github.com/KChen-lab/Monopo
 
 ## Installation
 
+### macOS
+
+When you use macOS you can use `brew` to install missing packages. 
+
+Here, we make sure to have `gzip` through `brew`.
+
+```
+brew gzip
+```
+
+
+### Rocky8
+
+You probably have no admin rights on a HPC, so nothing to report here.
+
+
+
 ### Step 1: install R
 
 **On Rocky8**
@@ -25,9 +42,11 @@ make install
 **On macOS Sequoia with `brew`**
 
 Make sure to get the binary version of `r` instead of building it from sources - these prevents a lot of [issues](https://stackoverflow.com/questions/51289395/installing-packages-in-r-by-using-binary-instead-of-source-files-how-to-change) down the road.
+
 ```
 brew install --cask r
 ```
+
 
 **Installation R packages**
 
@@ -59,8 +78,19 @@ Now, we're ready to install some packages.
 
 ```
 mamba install openjdk pandas pysam numpy scipy pillow
+```
+
+We also want `samtools`, `bcftools`, and `vcftools`.
+
+```
 mamba install bioconda::samtools
 mamba install bioconda::bcftools
 mamba install bioconda::vcftools
+```
+
+Lastly, we make sure to get `tabix` and `bgzip` which are part of [`htslib`](http://www.htslib.org/download/).
+
+
+```
 mamba install bioconda::htslib
 ```
