@@ -77,7 +77,13 @@ mamba activate monopogen
 Now, we're ready to install some packages.
 
 ```
-mamba install openjdk pandas pysam numpy scipy pillow
+mamba install openjdk pandas polars numpy scipy pillow
+```
+
+We need `pysam` too:
+
+```
+mamba install bioconda::pysam
 ```
 
 We also want `samtools`, `bcftools`, and `vcftools`.
