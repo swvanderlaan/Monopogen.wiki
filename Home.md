@@ -43,9 +43,21 @@ install.packages("data.table")
 
 We have `mambaforge3` installed on our cluster (and macOS Sequoia), so:
 
+First, we create an environment.
+
 ```
 mamba create --name monopogen python=3.9
+```
+
+Next, we activate it.
+
+```
 mamba activate monopogen 
+```
+
+Now, we're ready to install some packages.
+
+```
 mamba install openjdk pandas pysam numpy scipy pillow
 mamba install bioconda::samtools
 mamba install bioconda::bcftools
