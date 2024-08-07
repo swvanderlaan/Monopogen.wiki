@@ -61,5 +61,6 @@ Now, we're ready to install some packages.
 mamba install openjdk pandas pysam numpy scipy pillow
 mamba install bioconda::samtools
 mamba install bioconda::bcftools
+mamba install bioconda::vcftools
 mamba install bioconda::htslib
 ```
