@@ -1,2 +1,2 @@
-Here's how we ran this adapted version of `Monopogen` on the `Cellseq2` based single-cell RNAseq data from the **Athero-Express Biobank Study** ([these data are described here](https://dataverse.nl/dataset.xhtml?persistentId=doi:10.34894/4IKE3T).
+Here's how we ran this adapted version of `Monopogen` on the `Cellseq2` based single-cell RNAseq data from the **Athero-Express Biobank Study** ([these data are described here](https://dataverse.nl/dataset.xhtml?persistentId=doi:10.34894/4IKE3T)).
 
