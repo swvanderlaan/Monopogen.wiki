@@ -90,8 +90,13 @@ We also want `samtools`, `bcftools`, and `vcftools`.
 
 ```
 mamba install bioconda::samtools
-mamba install bioconda::bcftools
 mamba install bioconda::vcftools
+```
+
+We also need `bcftools`, but for some reason this may cause an error when using [`bioconda`](https://github.com/samtools/bcftools/issues/1698). So, let's do it this way:
+
+```
+mamba install bioconda::bcftools
 ```
 
 Lastly, we make sure to get `tabix` and `bgzip` which are part of [`htslib`](http://www.htslib.org/download/).
