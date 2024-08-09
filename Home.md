@@ -65,7 +65,7 @@ We have `mambaforge3` installed on our cluster (and macOS Sequoia), so:
 First, we create an environment.
 
 ```
-mamba create --name monopogen python=3.9
+mamba create --name monopogen python=3.7
 ```
 
 Next, we activate it.
