@@ -1,6 +1,6 @@
 Welcome to the `Monopogen` wiki!
 
-This is a fork of the original [`Monopogen`](https://github.com/KChen-lab/Monopogen) which works with newer version of python (3.9+), and `samtools`, `vcftools`, and `bcftools`, as well as in the context of `Rocky8` (Linux) and macOS Sequoia with [`brew`](https://brew.sh). 
+This is a fork of the original [`Monopogen`](https://github.com/KChen-lab/Monopogen) which works with python (3.7+), and `samtools`, `vcftools`, and `bcftools`, as well as in the context of `Rocky8` (Linux) and macOS Sequoia with [`brew`](https://brew.sh). 
 
 ## Installation
 
@@ -77,30 +77,24 @@ mamba activate monopogen
 Now, we're ready to install some packages.
 
 ```
-mamba install openjdk pandas polars numpy scipy pillow
+mamba install openjdk">=1.8.0" pandas">=1.2.3" numpy">1.19.5" scipy">=1.6.3" pillow">=8.2.0"
 ```
 
 We need `pysam` too:
 
 ```
-mamba install bioconda::pysam
+pip install pysam">=0.16.0"
 ```
 
-We also want `samtools`, `bcftools`, and `vcftools`.
+We also want `samtools` and `bcftools`.
 
 ```
-mamba install bioconda::samtools bioconda::vcftools
-```
-
-We also need `bcftools`, but for some reason this may cause an error when using [`bioconda`](https://github.com/samtools/bcftools/issues/1698). So, let's do it this way:
-
-```
-mamba install bcftools -c conda-forge
+mamba install bioconda::samtools==1.2 bioconda::bcftools==1.8 
 ```
 
 Lastly, we make sure to get `tabix` and `bgzip` which are part of [`htslib`](http://www.htslib.org/download/).
 
 
 ```
-mamba install bioconda::htslib
+mamba install bioconda::htslib==1.9
 ```
