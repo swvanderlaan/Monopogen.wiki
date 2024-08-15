@@ -102,3 +102,56 @@ Lastly, we make sure to get `tabix` and `bgzip` which are part of [`htslib`](htt
 ```
 mamba install bioconda::htslib==1.9
 ```
+
+### Step 3: references
+
+Lastly, `Monopogen` uses the human reference. To make the management of the reference more generic we make use of [`refgenie`](http://refgenie.databio.org/en/latest/). 
+
+Let's install `refgenie` as per instructions detailed [here](http://refgenie.databio.org/en/latest/install/). 
+
+```
+pip install refgenie
+```
+
+See if your install worked by calling `refgenie -h` on the command line. If the refgenie executable in not in your `$PATH`, append this to your `.bashrc` or `.profile` on Linux (or `.bash_profile` on macOS):
+
+```
+export PATH=~/.local/bin:$PATH
+```
+
+**Initial configuration**
+If you're using `refgenie` for the first time you'll need to initialize your _genome_folder_ and _configuration file_. Just select a folder where you want your genome assets to live, and then try:
+
+```
+refgenie init -c /path/to/genome_folder/genome_config.yaml
+```
+
+The `refgenie` commands all require knowing where this genome config file (`genome_config.yaml`) is. You can pass it on the command line all the time (using the `-c` parameter), but this gets old. An alternative is to set up the `$REFGENIE` environment variable like so:
+
+```
+export REFGENIE=/path/to/genome_config.yaml
+```
+
+`Refgenie` will automatically use the config file in this environmental variable if it exists. Add this to your `.bashr`c or `.profile` if you want it to persist for future command-line sessions. 
+
+```
+export REFGENIE=/path/to/genome_config.yaml
+```
+
+You can always specify `-c` if you want to override the value in the `$REFGENIE` variable on an ad-hoc basis.
+
+**Listing assets**
+Now you can use the `refgenie list` command to show local assets (which will be empty at first) or the `listr` command to show available remote assets:
+
+```
+refgenie list
+refgenie listr
+```
+
+P**opulate some assets**
+After installing `refgenie`, we have to make sure to install the human b38 `fasta`-data. So, we are going to populate your genome folder with a few assets. You can either pull existing assets or build your own. `Refgenie` will manage them the same way. 
+
+```
+refgenie pull hg38/fasta
+```
+
