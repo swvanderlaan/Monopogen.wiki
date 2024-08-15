@@ -103,6 +103,24 @@ Lastly, we make sure to get `tabix` and `bgzip` which are part of [`htslib`](htt
 mamba install bioconda::htslib==1.9
 ```
 
+For the imputation and phasing we will require `BEAGLE v4.1+` which can be downloaded [here](http://faculty.washington.edu/browning/beagle/beagle.html). Here we create a folder to put `BEAGLE` into, and download [version 5.4](http://faculty.washington.edu/browning/beagle/beagle.html).
+
+```
+mkdir -v path/to/beagle
+cd path/to/beagle
+wget http://faculty.washington.edu/browning/beagle/beagle.06Aug24.a91.jar
+cd ../
+chmod -Rv a+rwx beagle
+```
+
+Next, we symlink it to the apps directory.
+
+```
+cd path/to/Monopogen
+ln -sv path/to/beagle/beagle.06Aug24.a91.jar apps/beagle.jar
+```
+
+
 ### Step 3: references
 
 Lastly, `Monopogen` uses the human reference to map the sequence to and 1000G to infer known variants. 
