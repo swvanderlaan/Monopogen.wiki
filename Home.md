@@ -65,7 +65,7 @@ We have `mambaforge3` installed on our cluster (and macOS Sequoia), so:
 First, we create an environment.
 
 ```
-mamba create --name monopogen python=3.7
+mamba create --name monopogen python=3.9
 ```
 
 Next, we activate it.
@@ -86,7 +86,9 @@ We need `pysam` too:
 pip install pysam">=0.16.0"
 ```
 
-We also want `samtools` and `bcftools`.
+We also want `samtools` and `bcftools`. 
+
+> Note: `Monopogen` was written based on these specific versions of these two tools below. As there is a difference in flags between `samtools` 1.2 and the current version (1.20), we will use these specific versions so as not to cause problems downstream. Of course, `monopogen.py` needs to be adapted to work with these specific versions in the near future. 
 
 ```
 mamba install bioconda::samtools==1.2 bioconda::bcftools==1.8 
