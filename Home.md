@@ -93,7 +93,7 @@ We also want `samtools` and `bcftools`.
 > * `index` is not implemented in `samtools v1.2` (`amtools-htslib-API: bam_index_build2() not yet implemented`)
 
 ```
-mamba install bioconda::samtools==1.2 bioconda::bcftools==1.8 
+mamba install bioconda::samtools==1.2 bioconda::bcftools==1.8 bioconda::vcftools
 ```
 
 Lastly, we make sure to get `tabix` and `bgzip` which are part of [`htslib`](http://www.htslib.org/download/).
