@@ -164,11 +164,13 @@ refgenie pull hg38/fasta
 
 #### Step 3b: 1000G
 
-To infer known variants, we make use of 1000 Genome data [re-called and mapped to b38](http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/20220422_3202_phased_SNV_INDEL_SV/). This directory contains 1000 Genomes Project (1kGP) high-coverage Illumina integrated phased panel which includes filtered SNV, INDEL, and SV (large deletions (DEL), insertions (INS), duplications (DUP), and inversions(INV)) variant calls across all 3,202 1kGP samples, _i.e._ including samples from 'ALL' populations.
+To infer known variants, we make use of 1000 Genome data [re-called and mapped to b38](http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/20220422_3202_phased_SNV_INDEL_SV/). This directory contains 1000 Genomes Project (1kGP) high-coverage Illumina integrated phased panel which includes filtered SNV, INDEL, and SV (large deletions (DEL), insertions (INS), duplications (DUP), and inversions (INV)) variant calls across all 3,202 1kGP samples, _i.e._ including samples from 'ALL' populations.
 
-You can download these data here as follows:
+You can download these data to some directory, `/path/to/1000G_reference`, as follows:
 
 ```
+mkdir -v /path/to/1000G_reference
+cd /path/to/1000G_reference
 for CHR in $(seq 1 22); do
    echo "Processing chromosome [${CHR}]";
    wget http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/20220422_3202_phased_SNV_INDEL_SV/1kGP_high_coverage_Illumina.chr${CHR}.filtered.SNV_INDEL_SV_phased_panel.vcf.gz;
