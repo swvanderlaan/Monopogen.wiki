@@ -105,7 +105,12 @@ mamba install bioconda::htslib==1.9
 
 ### Step 3: references
 
-Lastly, `Monopogen` uses the human reference. To make the management of the reference more generic we make use of [`refgenie`](http://refgenie.databio.org/en/latest/). 
+Lastly, `Monopogen` uses the human reference to map the sequence to and 1000G to infer known variants. 
+
+
+### Step 3a: refgenie
+
+To make the management of the reference more generic we make use of [`refgenie`](http://refgenie.databio.org/en/latest/). 
 
 Let's install `refgenie` as per instructions detailed [here](http://refgenie.databio.org/en/latest/install/). 
 
@@ -120,6 +125,7 @@ export PATH=~/.local/bin:$PATH
 ```
 
 **Initial configuration**
+
 If you're using `refgenie` for the first time you'll need to initialize your _genome_folder_ and _configuration file_. Just select a folder where you want your genome assets to live, and then try:
 
 ```
@@ -148,10 +154,25 @@ refgenie list
 refgenie listr
 ```
 
-P**opulate some assets**
+**Populate some assets**
+
 After installing `refgenie`, we have to make sure to install the human b38 `fasta`-data. So, we are going to populate your genome folder with a few assets. You can either pull existing assets or build your own. `Refgenie` will manage them the same way. 
 
 ```
 refgenie pull hg38/fasta
 ```
 
+### Step 3b: 1000G
+
+To infer known variants, we make use of 1000 Genome data [re-called and mapped to b38](http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/20220422_3202_phased_SNV_INDEL_SV/). This directory contains 1000 Genomes Project (1kGP) high-coverage Illumina integrated phased panel which includes filtered SNV, INDEL, and SV (large deletions (DEL), insertions (INS), duplications (DUP), and inversions(INV)) variant calls across all 3,202 1kGP samples, _i.e._ including samples from 'ALL' populations.
+
+You can download these data here as follows:
+
+```
+for CHR in $(seq 1 22); do
+   echo "Processing chromosome [${CHR}]";
+   wget http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/20220422_3202_phased_SNV_INDEL_SV/1kGP_high_coverage_Illumina.chr${CHR}.filtered.SNV_INDEL_SV_phased_panel.vcf.gz;
+done
+```
+
+> Note: `Monopogen` was developed to infer variants on the autosomal chromosomes. Hence, we only download these. 
