@@ -89,8 +89,8 @@ pip install pysam">=0.16.0"
 We also want `samtools` and `bcftools`. 
 
 > Note: `Monopogen` was written based on these specific versions of these two tools below. As there is a difference in flags between `samtools` 1.2 and the current version (1.20), we will use these specific versions so as not to cause problems downstream. Of course, `monopogen.py` needs to be adapted to work with these specific versions in the near future. 
-Disadvantage of using these older versions:
-* `index` is not implemented in `samtools v1.2` (`amtools-htslib-API: bam_index_build2() not yet implemented`)
+> Disadvantage of using these older versions:
+> * `index` is not implemented in `samtools v1.2` (`amtools-htslib-API: bam_index_build2() not yet implemented`)
 
 ```
 mamba install bioconda::samtools==1.2 bioconda::bcftools==1.8 
