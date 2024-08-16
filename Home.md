@@ -6,7 +6,7 @@ This is a fork of the original [`Monopogen`](https://github.com/KChen-lab/Monopo
 
 ### macOS
 
-When you use macOS you can use `brew` to install missing packages. 
+When you use macOS you can use [`brew`](https://brew.sh) to install missing packages. 
 
 Here, we make sure to have `gzip` through `brew`.
 
